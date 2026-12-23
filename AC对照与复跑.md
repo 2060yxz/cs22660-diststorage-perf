@@ -4,13 +4,13 @@
 所有命令只需 Python ≥3.10 标准库，不联网、不需要数据库、不需要容器。
 
 公开仓库：<https://github.com/2060yxz/cs22660-diststorage-perf>
-交付 commit：`ff58c087eed1fe2b39751b833e1f7ab101cc69b0`（branch `main`，public，匿名可 clone）
-文件数：`git ls-tree -r --name-only HEAD | wc -l` = 31（含本文件）。本文件在 `ff58c08` 才加入，`ae35819` 里没有它。
+交付 commit：`22d071e42d321c40c26408767ebc2de4d2c8038d`（branch `main`，public，匿名可 clone）
+文件数：`git ls-tree -r --name-only HEAD | wc -l` = 35（含本文件与 `docs/verify/` 下 3 张原始输出截图 + 1 份 verify 全量日志）。
 
 ```bash
 git clone https://github.com/2060yxz/cs22660-diststorage-perf
 cd cs22660-diststorage-perf
-git rev-parse HEAD     # => ae358191f15b1e0ea557126fdbf34214dbb4d63b
+git rev-parse HEAD     # => 22d071e42d321c40c26408767ebc2de4d2c8038d
 ```
 
 ---
