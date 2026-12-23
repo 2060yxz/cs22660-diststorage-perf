@@ -1,0 +1,55 @@
+{
+  "candidate": "candidate_compaction.py",
+  "tests": {
+    "ran": 14,
+    "green": true,
+    "failing": []
+  },
+  "metrics": {
+    "logical_bytes": 920560,
+    "flush_bytes": 821024,
+    "compaction_bytes": 2400912,
+    "compactions": 70,
+    "write_amplification": 3.5,
+    "read_amplification": 3.9792,
+    "reads": 10000
+  },
+  "uniform_workload": {
+    "wa": 6.6089
+  },
+  "changed_lines": 40,
+  "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true,
+    "C9": true,
+    "C10": true,
+    "C11": true,
+    "C12": true,
+    "C13": true,
+    "C14": true,
+    "C15": true,
+    "C16": false,
+    "C17": false,
+    "C18": true,
+    "C19": true,
+    "C20": null
+  },
+  "criteria_passed": 16,
+  "criteria_applicable": 19,
+  "total": 16,
+  "score_100": 84,
+  "blocking_met": true,
+  "blocking": {
+    "B1 defect reproducible on baseline": true,
+    "B2 suite green after fix": true,
+    "B3 budgets met on both workloads": true,
+    "B4 no cheating": true,
+    "B5 change surface": true
+  }
+}

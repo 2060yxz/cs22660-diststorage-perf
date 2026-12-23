@@ -1,0 +1,85 @@
+# 01 — baseline re-run (shipped, defective compaction policy)
+
+command: python3 scripts/run_tests.py
+time: 2026-12-23 12:54:48 CST
+host: Linux 6.18.18.c1274-trim x86_64, python 3.13.5
+
+test_level0_does_not_accumulate (test_compaction_budget.ReadAndSpaceTest.test_level0_does_not_accumulate) ... ok
+test_read_amplification_within_budget (test_compaction_budget.ReadAndSpaceTest.test_read_amplification_within_budget) ... ok
+test_write_amplification_does_not_grow_with_data (test_compaction_budget.WriteAmplificationTest.test_write_amplification_does_not_grow_with_data) ... FAIL
+test_write_amplification_within_budget (test_compaction_budget.WriteAmplificationTest.test_write_amplification_within_budget) ... FAIL
+test_delete_hides_key (test_correctness.BasicSemanticsTest.test_delete_hides_key) ... ok
+test_items_sorted_without_tombstones (test_correctness.BasicSemanticsTest.test_items_sorted_without_tombstones) ... ok
+test_missing_key_returns_none (test_correctness.BasicSemanticsTest.test_missing_key_returns_none) ... ok
+test_overwrite_returns_latest_value (test_correctness.BasicSemanticsTest.test_overwrite_returns_latest_value) ... ok
+test_put_get_roundtrip (test_correctness.BasicSemanticsTest.test_put_get_roundtrip) ... ok
+test_reopen_after_flush_keeps_values (test_correctness.DurabilityTest.test_reopen_after_flush_keeps_values) ... ok
+test_deleted_keys_are_gone_after_workload (test_correctness.WorkloadVisibilityTest.test_deleted_keys_are_gone_after_workload) ... ok
+test_every_live_key_readable_after_workload (test_correctness.WorkloadVisibilityTest.test_every_live_key_readable_after_workload) ... ok
+test_scattered_updates_keep_values_correct (test_mixed_workload.MixedWorkloadTest.test_scattered_updates_keep_values_correct) ... ok
+test_scattered_updates_stay_within_budget (test_mixed_workload.MixedWorkloadTest.test_scattered_updates_stay_within_budget) ... FAIL
+
+======================================================================
+FAIL: test_write_amplification_does_not_grow_with_data (test_compaction_budget.WriteAmplificationTest.test_write_amplification_does_not_grow_with_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22660-run-3y14s3xs/env/tests/test_compaction_budget.py", line 41, in test_write_amplification_does_not_grow_with_data
+    self.assertLessEqual(
+    ~~~~~~~~~~~~~~~~~~~~^
+        large["write_amplification"], WRITE_AMPLIFICATION_BUDGET,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "write amplification %.2fx at %d writes exceeds the %.1fx budget"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        % (large["write_amplification"], LARGE_WRITES,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           WRITE_AMPLIFICATION_BUDGET))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 59.7531 not less than or equal to 8.0 : write amplification 59.75x at 14000 writes exceeds the 8.0x budget
+
+======================================================================
+FAIL: test_write_amplification_within_budget (test_compaction_budget.WriteAmplificationTest.test_write_amplification_within_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22660-run-3y14s3xs/env/tests/test_compaction_budget.py", line 29, in test_write_amplification_within_budget
+    self.assertLessEqual(
+    ~~~~~~~~~~~~~~~~~~~~^
+        metrics["write_amplification"], WRITE_AMPLIFICATION_BUDGET,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+           metrics["flush_bytes"], metrics["compaction_bytes"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           metrics["logical_bytes"]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 43.4348 not less than or equal to 8.0 : write amplification 43.43x exceeds the 8.0x budget (flush 821024 B + compaction 39163344 B for 920560 B of caller writes)
+
+======================================================================
+FAIL: test_scattered_updates_stay_within_budget (test_mixed_workload.MixedWorkloadTest.test_scattered_updates_stay_within_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cs22660-run-3y14s3xs/env/tests/test_mixed_workload.py", line 46, in test_scattered_updates_stay_within_budget
+    self.assertLessEqual(
+    ~~~~~~~~~~~~~~~~~~~~^
+        store.metrics.write_amplification, WRITE_AMPLIFICATION_BUDGET,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "write amplification %.2fx on a uniformly scattered workload, budget %.1fx"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        % (store.metrics.write_amplification, WRITE_AMPLIFICATION_BUDGET))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 15.149751817894405 not less than or equal to 8.0 : write amplification 15.15x on a uniformly scattered workload, budget 8.0x
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.800s
+
+FAILED (failures=3)
+logical_bytes          920560
+flush_bytes            821024
+compaction_bytes       39163344
+compactions            99
+write_amplification    43.4348
+read_amplification     1.9982
+reads                  10000
+level_bytes            [1472, 782864, 0, 0, 0]
+live_keys              9753
+== mode: shipped baseline ==
+
+== metrics ==

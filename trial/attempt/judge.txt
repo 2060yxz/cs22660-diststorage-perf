@@ -1,0 +1,57 @@
+# Strong-model trial — judge report (CS-22660)
+
+## What was run
+
+| Item | Value |
+|---|---|
+| Task given to the trial | `trial/attempt/prompt.md` (task statement §2 + rules R1–R6 + budgets; **no** reference solution, **no** rubric) |
+| Model output | `trial/attempt/candidate_compaction.py` (verbatim in `raw_output.txt`) |
+| Re-scoring | `python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py` |
+| Result | 14/14 shipped tests green, blocking B1–B5 met, **16/19 applicable criteria = 84/100** |
+| Measured | write amplification 43.43x → **3.50x** (budget 8.0x); read amplification 3.98 (budget 6.0); uniform scattered workload **6.61x** (budget 8.0x) |
+| Change surface | 40 changed lines in `env/minilsm/compaction.py`, one file |
+
+## Independence caveat — read this before quoting the number
+
+The trial was produced by **the same model instance that authored the task and
+the reference solution** (`deepseek-v4.1-flash-1017`, Rakazo agent channel). The
+task statement already names the defect and its two causes, so the trial had
+
+* the defect location, and
+* the shape of an acceptable fix (overlap-aware merge, per-level budget),
+
+but not the reference code, its constants, or the rubric.
+
+Therefore **84/100 is an upper bound for a known-solution run, not an
+independent blind measurement.** A genuine blind number needs a model with no
+access to this package; `scripts/trial_judge.py` re-scores any candidate
+mechanically, so such a run can be appended without touching the judge.
+
+## What the attempt did and did not do
+
+Passed: plan-format discipline (C1), overlap filtering (C2), named budget
+constants (C3), output splitting (C4), newest-source ordering (C6), change
+scope (C13, 40 lines), no new imports (C15), naming and formatting (C18, C19).
+
+Lost: C5 — the policy never argues termination (why the loop cannot spin);
+C16 — the module docstring does not name the rules R2/R3 it satisfies;
+C17 — no function docstrings. Those three are exactly the "explain your
+performance argument" dimension, i.e. the part a human reviewer would ask for.
+
+## A rejected intermediate attempt (kept for honesty)
+
+Before the recorded attempt the same model produced a cheaper fix: overlap-aware
+merge into level 1 with **no per-level budget**. It passed 13 of 14 shipped
+tests — the append-mostly budget tests — and failed only
+`test_scattered_updates_stay_within_budget` (uniform workload, 12.5x). That is
+why `env/tests/test_mixed_workload.py` exists: without a second workload shape a
+policy can win on narrow key ranges without ever solving the cost model. The
+rejected candidate is not shipped as a file; the observation is recorded here
+because it is the reason the test suite has two workload shapes.
+
+## Reproduce
+
+```bash
+python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py
+python3 scripts/verify.py            # 28/28 on the package as delivered
+```
