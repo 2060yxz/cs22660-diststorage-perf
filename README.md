@@ -48,3 +48,18 @@ Python standard library only; there is no data file, no network call and no
 credential anywhere in the package.
 
 Licence: MIT for code, CC BY 4.0 for prose — see `materials/LICENSE.md`.
+
+## 验收标准对照与复跑
+
+买方的四条验收标准（AC1–AC4）逐条对应到**文件 + 可复跑命令 + 期望输出**，见
+[`AC对照与复跑.md`](AC对照与复跑.md)。最短复现路径：
+
+```bash
+python3 scripts/run_tests.py            # 出厂：14 tests, 3 failures, write_amplification 43.43x
+python3 scripts/run_tests.py --fixed    # 参考解：14 tests OK, write_amplification 3.15x
+python3 scripts/verify.py               # 28/28 checks passed
+python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py   # 84/100, blocking met
+```
+
+注意 `trial/attempt/meta.json` 里的披露：试做模型与出题模型为同一实例、题面已给出缺陷位置，
+故 84/100 是「已知解法前提下的上界」，不是独立盲测。
