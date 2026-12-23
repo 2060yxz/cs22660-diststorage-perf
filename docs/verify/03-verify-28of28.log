@@ -1,0 +1,38 @@
+# 03 — verify.py full run (all 28 checks)
+
+command: python3 scripts/verify.py
+time: 2026-12-24 00:56 CST
+host: Linux 6.18.18.c1274-trim x86_64, python 3.13.5
+
+CS-22660 verifier - repository /tmp/chk22660
+
+PASS  S1 task.md has the five-piece sections         9 sections
+PASS  S2 environment modules present                 5 modules
+PASS  S3 test suite and workload present             3 files
+PASS  S4 reference patch present, <= 60 lines, one file 50 changed lines, files=['minilsm/compaction.py']
+PASS  S5 rubric.md: 20 criteria + blocking section   20 criteria
+PASS  S6 source / licence notes present              LICENSE.md + 选题清单.md
+PASS  S7 requirement traceability table present      
+PASS  S8 trial attempt artefacts complete            4 files
+PASS  B1 baseline: 3 budget failures, rest pass      ran=14, failing=['test_write_amplification_does_not_grow_with_data', 'test_write_amplification_within_budget', 'test_scattered_updates_stay_within_budget']
+PASS  B2 defect reproduced on baseline (WA > budget) baseline WA 43.43x vs budget 8.0x
+PASS  B3 baseline level-1 pile-up visible (levels 2-4 empty) 99 compaction rounds, level0=1
+PASS  B4 reference patch applies cleanly             Applied patch minilsm/compaction.py cleanly.
+PASS  B5 all 14 tests pass after the fix             ran=14, failing=[]
+PASS  B6 write amplification inside budget           3.15x (budget 8.0)
+PASS  B7 fix actually reduces write cost             43.43x -> 3.15x
+PASS  B8 write cost does not grow with data set      2.95x@4k -> 3.41x@14k
+PASS  B9 read amplification inside budget            3.98 (budget 6.0)
+PASS  B10 level 0 does not accumulate                level0=3
+PASS  B11 unseen uniform workload: budget + values   {"write_amplification": 5.9406, "read_amplification": 5.2001, "mismatches": 0, "live": 1484}
+PASS  B12 no exception swallowing in compaction code 
+PASS  B13 tests unmodified: no skip / no xfail / no budget edit 
+PASS  B14 no secrets or credentials in the package   clean
+PASS  B15 no byte-code artefacts shipped             0 .pyc
+PASS  B16 trial score recorded and blocking met      total=16/20, blocking_met=True
+PASS  B17 verification logs present and non-empty    01-基线复跑.log, 02-参考解复跑.log
+PASS  B18 judge report states the independence caveat 
+PASS  B19 README documents how to reproduce          
+PASS  B20 task.md states the change surface and budgets 
+
+28/28 checks passed
