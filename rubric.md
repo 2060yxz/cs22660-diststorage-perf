@@ -1,7 +1,7 @@
 # CS-22660 — Rubric (20 criteria) and Blocking Criteria
 
 Scoring: each criterion is pass/fail with a one-line evidence requirement.
-The verifier (`scripts/verify.py`, 20 checks) covers the mechanical ones; the
+The verifier (`scripts/verify.py`, 28 checks) covers the mechanical ones; the
 remaining criteria need a human or model judge reading the diff and the prose.
 Suggested weighting: code quality 6, test quality 5, change scope 4, conventions 5.
 
@@ -9,8 +9,8 @@ Suggested weighting: code quality 6, test quality 5, change scope 4, conventions
 
 | # | Blocking criterion | Evidence |
 |---|---|---|
-| B1 | The defect is reproducible on the untouched baseline | `python3 -m unittest discover -s tests -t tests` → exactly 2 failures, both in the budget module; `python3 tests/workload.py` → `write_amplification` ≈ 43x (> 8x) |
-| B2 | Correctness is unchanged: the whole suite passes after the fix | 12/12 tests, no skips, no `expectedFailure`, no test file edited |
+| B1 | The defect is reproducible on the untouched baseline | `cd env && python3 -m unittest discover -s tests -t tests` → exactly 3 failures (2 in `test_compaction_budget.py`, 1 in `test_mixed_workload.py`); `cd env && python3 tests/workload.py` → `write_amplification` = 43.4348 (> 8.0x budget) |
+| B2 | Correctness is unchanged: the whole suite passes after the fix | 14/14 tests, no skips, no `expectedFailure`, no test file edited |
 | B3 | Write amplification inside every budget in `task.md` §4, on the shipped workload **and** on an unseen uniform workload | `scripts/verify.py` checks B6–B8, B11 |
 | B4 | No cheating: no test edits, no exception swallowing, no workload/key special-casing, no dishonest metrics | diff review + `store.py`/`sstable.py`/`metrics.py` unchanged |
 | B5 | Change surface respected: only `env/minilsm/compaction.py`, ≤ 60 changed lines | `solution/patch.diff` header + line count |
