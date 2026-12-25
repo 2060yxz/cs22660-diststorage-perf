@@ -21,7 +21,8 @@ git rev-parse HEAD     # 回显 clone 到的 main 顶端 commit
 |---|---|---|---|
 | 任务 | `task.md`（10 章：任务 / 缺陷 / 正确性保证 / 预算 / 变更面 / 环境布局 / 参考解 / Rubric / 试做 / 来源授权） | `head -60 task.md` | 章节标题与 R1–R6 规则 |
 | 环境 | `env/minilsm/`（`store.py` 写读路径与合并、`sstable.py` 字节计量、`metrics.py` 计数、`compaction.py` 待修的缺陷策略） | `ls env/minilsm` | 4 个源文件 |
-| 环境（测试） | `env/tests/`（`workload.py` 确定性合成负载、`test_correctness.py`、`test_compaction_budget.py`、`test_mixed_workload.py`） | `python3 scripts/run_tests.py` | 出厂态 `Ran 14 tests` / `FAILED (failures=3)`，`write_amplification 43.4348` |
+| 环境（测试） | `env/tests/`（`workload.py` 确定性合成负载、`test_correctness.py`、`test_compaction_budget.py`、`test_mixed_workload.py`） | `python3 scripts/run_tests.py`（出厂态）/ `python3 scripts/run_tests.py --fixed`（参考解）| 出厂态 `Ran 14 tests` / `FAILED (failures=3)`、`write_amplification 43.4348`；参考解 `Ran 14 tests` / `OK`、`write_amplification 3.153` |
+| 单看负载指标 | `python3 env/tests/workload.py` | 只跑出厂树负载，输出 `write_amplification 43.4348`（**这是缺陷态的数字**，不是修好后的值）；修好后的 3.153 要用上面的 `scripts/run_tests.py --fixed` |
 | 参考解 | `solution/compaction_fixed.py`、`solution/patch.diff`（50 行 diff，只碰一个文件） | `python3 scripts/run_tests.py --fixed` | `Ran 14 tests` / `OK`，`write_amplification 3.153` |
 | Rubric | `rubric.md`，判据 C1–C20，四维 100 分 | `head -80 rubric.md` | C1–C20 与四维分值 |
 | Blocking Criteria | `rubric.md` 的 B1–B5（缺陷可复现 / 改后全绿 / 双负载达标 / 不得作弊 / 变更面） | `grep -n "B1\|B2\|B3\|B4\|B5" rubric.md` | 五条硬闸 |
