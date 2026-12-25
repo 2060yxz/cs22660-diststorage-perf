@@ -5,7 +5,7 @@
 
 公开仓库：<https://github.com/2060yxz/cs22660-diststorage-perf>
 交付 commit：见 `git rev-parse HEAD`（branch `main`，public，匿名可 clone）——本文件本身随最新一次文档修订提交，故以 clone 后的实际 HEAD 为准
-文件数：`git ls-tree -r --name-only HEAD | wc -l` = 35（含本文件与 `docs/verify/` 下 3 张原始输出截图 + 1 份 verify 全量日志）。
+文件数：`git ls-tree -r --name-only HEAD | wc -l` = 36（含本文件与 `docs/verify/` 下 3 张原始输出截图 + 1 份 verify 全量日志）。
 
 ```bash
 git clone https://github.com/2060yxz/cs22660-diststorage-perf
@@ -25,7 +25,7 @@ git rev-parse HEAD     # 回显 clone 到的 main 顶端 commit
 | 参考解 | `solution/compaction_fixed.py`、`solution/patch.diff`（50 行 diff，只碰一个文件） | `python3 scripts/run_tests.py --fixed` | `Ran 14 tests` / `OK`，`write_amplification 3.153` |
 | Rubric | `rubric.md`，判据 C1–C20，四维 100 分 | `head -80 rubric.md` | C1–C20 与四维分值 |
 | Blocking Criteria | `rubric.md` 的 B1–B5（缺陷可复现 / 改后全绿 / 双负载达标 / 不得作弊 / 变更面） | `grep -n "B1\|B2\|B3\|B4\|B5" rubric.md` | 五条硬闸 |
-| 总核验 | `scripts/verify.py`（机器可执行的 28 项检查） | `python3 scripts/verify.py` | `28/28 checks passed`，退出码 0 |
+| 总核验 | `scripts/verify.py`（机器可执行的 28 项检查） | `python3 scripts/verify.py`（等价 `bash scripts/verify.sh`） | `28/28 checks passed`，退出码 0 |
 | 复跑日志原文 | `docs/verify/01-基线复跑.log`、`docs/verify/02-参考解复跑.log` | `cat docs/verify/*.log` | 原始命令输出 |
 | 需求落点表 | `docs/需求落点对照表.md` | `cat docs/需求落点对照表.md` | AC ↔ 文件 ↔ 命令对照 |
 
@@ -114,7 +114,7 @@ python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py
 git clone https://github.com/2060yxz/cs22660-diststorage-perf && cd cs22660-diststorage-perf
 python3 scripts/run_tests.py            # 出厂：14 tests, 3 failures, write_amplification 43.4348
 python3 scripts/run_tests.py --fixed    # 参考解：14 tests OK, write_amplification 3.153
-python3 scripts/verify.py               # 28/28 checks passed
+python3 scripts/verify.py               # 28/28 checks passed（等价 bash scripts/verify.sh）
 python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py   # 84/100, blocking met
 ```
 

@@ -24,6 +24,7 @@ docs/                   AC traceability, raw run logs
 python3 scripts/run_tests.py          # shipped baseline: 14 tests, 3 failures
 python3 scripts/run_tests.py --fixed  # reference solution: 14/14 pass
 python3 scripts/verify.py          # 28/28 checks, exit 0
+bash scripts/verify.sh               # same thing, shell entry (equivalent)
 python3 scripts/trial_judge.py --candidate trial/attempt/candidate_compaction.py
 ```
 
@@ -31,7 +32,7 @@ Or run the suite by hand:
 
 ```bash
 cd env && python3 -m unittest discover -s tests -t tests -v
-python3 tests/workload.py          # writes metrics: write_amplification 43.43
+python3 env/tests/workload.py          # writes metrics: write_amplification 43.43
 ```
 
 ## Measured (this machine, Python 3.13.5, no network)
