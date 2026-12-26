@@ -66,7 +66,7 @@ python3 tests/workload.py                                     # write_amplificat
 |---|---|---|
 | write amplification, 10 000-record workload | **≤ 8.0x** | 43.43x |
 | write amplification, 14 000 records | **≤ 8.0x** and no super-linear growth vs 4 000 records | 59.75x |
-| write amplification, uniform scattered workload (8 000 updates over 2 000 keys) | **≤ 8.0x** | 12.51x |
+| write amplification, uniform scattered workload (8 000 updates over 2 000 keys) | **≤ 8.0x** | 15.15x |
 | read amplification (tables probed per point read) | **≤ 6.0** | 2.00 |
 | level-0 table count after the workload | **≤ 8** | 1 |
 
@@ -114,7 +114,7 @@ and adds a per-level budget function:
 * split output by `TARGET_FILE_BYTES` (R4).
 
 Measured result: write amplification **43.43x → 3.15x**, read amplification
-2.00 → 3.98 (inside the 6.0 budget), scattered workload 12.51x → 5.95x, all 14 tests green.
+2.00 → 3.98 (inside the 6.0 budget), scattered workload 15.15x → 7.15x, all 14 tests green.
 
 Apply and verify:
 

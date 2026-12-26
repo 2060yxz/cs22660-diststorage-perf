@@ -41,7 +41,7 @@ python3 env/tests/workload.py          # writes metrics: write_amplification 43.
 |---|---|---|---|
 | write amplification, 10 000 records | 43.43x | 3.15x | ≤ 8.0x |
 | write amplification, 14 000 records | 59.75x | 3.41x | ≤ 8.0x |
-| write amplification, scattered updates | 12.51x | 5.94x | ≤ 8.0x |
+| write amplification, scattered updates (8 000 updates over 2 000 keys) | 15.15x | 7.15x | ≤ 8.0x |
 | read amplification | 2.00 | 3.98 | ≤ 6.0 |
 | tests passing | 11/14 | 14/14 | 14/14 |
 
